@@ -6,7 +6,7 @@ export function CorrectionCard() {
   const { draft } = content
 
   return (
-    <figure className="rounded-3xl border border-border bg-card p-6 shadow-[0_30px_70px_-45px_oklch(0.345_0.068_248/0.55)] sm:p-8">
+    <figure className="rounded-3xl border border-border bg-card p-6 shadow-[0_30px_70px_-45px_var(--card-shadow)] sm:p-8">
       <figcaption className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <span className="flex items-center gap-2 text-sm text-muted-foreground">
           <FileText className="size-4" aria-hidden="true" />

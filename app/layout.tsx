@@ -1,6 +1,8 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Alexandria, IBM_Plex_Sans_Arabic } from 'next/font/google'
+
+import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
 const alexandria = Alexandria({
@@ -42,8 +44,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#faf8f3',
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#faf8f3' },
+    { media: '(prefers-color-scheme: dark)', color: '#131a26' },
+  ],
 }
 
 export default function RootLayout({
@@ -55,10 +60,11 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
+      suppressHydrationWarning
       className={`bg-background ${alexandria.variable} ${plex.variable}`}
     >
       <body className="font-sans antialiased">
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

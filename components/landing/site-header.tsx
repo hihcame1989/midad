@@ -1,5 +1,6 @@
 import { PenLine } from 'lucide-react'
 
+import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 import { content } from '@/lib/content'
 
@@ -32,13 +33,16 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Button
-          render={<a href="#signup" />}
-          nativeButton={false}
-          className="h-10 rounded-xl px-4 text-sm font-medium"
-        >
-          ابدأ مجاناً
-        </Button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button
+            render={<a href="#signup" />}
+            nativeButton={false}
+            className="h-10 rounded-xl px-4 text-sm font-medium"
+          >
+            ابدأ مجاناً
+          </Button>
+        </div>
       </div>
     </header>
   )
