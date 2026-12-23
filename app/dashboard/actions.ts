@@ -68,14 +68,25 @@ export async function createProject(
   redirect(`/dashboard/projects/${created.id}`)
 }
 
-export async function updateProject(
-  _prevState: ProjectFormState,
-  formData: FormData,
-): Promise<ProjectFormState> {
-  const user = await requireUser()
-  const projectId = String(formData.get('projectId') ?? '')
+export type SaveProjectInput = {
+  projectId: string
+  title: string
+  kind: string
+  description: string
+  content: string
+}
 
+/** Used by the editor for both manual saves and debounced autosave. */
+export async function saveProject(input: SaveProjectInput): Promise<ProjectFormState> {
+  const user = await requireUser()
+  const projectId = typeof input?.projectId === 'string' ? input.projectId : ''
   if (!projectIdPattern.test(projectId)) return failure('تعذّر العثور على المشروع.')
+
+  const formData = new FormData()
+  formData.set('title', typeof input.title === 'string' ? input.title : '')
+  formData.set('kind', typeof input.kind === 'string' ? input.kind : 'article')
+  formData.set('description', typeof input.description === 'string' ? input.description : '')
+  formData.set('content', typeof input.content === 'string' ? input.content : '')
 
   const parsed = parseProjectForm(formData)
   if (!parsed.ok) return failure(parsed.message)
